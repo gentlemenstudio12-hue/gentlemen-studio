@@ -171,10 +171,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 </head>
 <body>
 <div id="bar"></div><div id="cur"></div>
-<div id="pre"><img src="images/logo-dark.png" alt="Gentlemen Studio"><i></i></div>
+<div id="pre"><img src="logo-dark.png" alt="Gentlemen Studio"><i></i></div>
 
 <header id="hd"><div class="wrap bar">
- <a href="#home" class="logo"><img src="images/logo-dark.png" alt="Gentlemen Studio logo"></a>
+ <a href="#home" class="logo"><img src="logo-dark.png" alt="Gentlemen Studio logo"></a>
  <button class="menu-btn" id="mb" aria-expanded="false">Menu</button>
  <nav aria-label="Main"><ul id="menu">
   <li><a href="#home" class="on">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li>
@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
    <a class="btn" href="#portfolio">See our work</a><a class="btn ghost" href="#contact">Start a project</a>
   </div>
   <div class="stack" aria-hidden="true">
-   <img src="images/web-kadal.jpg" alt=""><img src="images/ad1.jpg" alt=""><img src="images/brand1.jpg" alt="">
+   <img src="web-kadal.jpg" alt=""><img src="ad1.jpg" alt=""><img src="brand1.jpg" alt="">
    <span class="dot" style="width:14px;height:14px;top:8%;right:14%"></span><span class="dot" style="width:9px;height:9px;bottom:20%;right:6%;animation-delay:-2s"></span>
   </div>
  </div>
@@ -209,7 +209,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <section id="about"><div class="wrap">
  <div class="about">
-  <div class="photo rv l"><img src="images/about.jpg" alt="Our team at work" loading="lazy"><div class="badge"><b>15+</b>years of experience</div></div>
+  <div class="photo rv l"><img src="about.jpg" alt="Our team at work" loading="lazy"><div class="badge"><b>15+</b>years of experience</div></div>
   <div class="rv r2">
    <p class="sub">About Gentlemen Studio</p>
    <h2>Empowering Businesses with Innovative Digital Solutions</h2>
@@ -282,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 </div></section>
 </main>
 
-<footer><div class="wrap"><img src="images/logo-light.png" alt="Gentlemen Studio"><span>© <span id="yr"></span> Gentlemen Studio. All rights reserved.</span><span><a href="#">Facebook</a> &nbsp;·&nbsp; <a href="#">Instagram</a></span></div></footer>
+<footer><div class="wrap"><img src="logo-light.png" alt="Gentlemen Studio"><span>© <span id="yr"></span> Gentlemen Studio. All rights reserved.</span><span><a href="#">Facebook</a> &nbsp;·&nbsp; <a href="#">Instagram</a></span></div></footer>
 <button id="top" aria-label="Back to top">↑</button>
 <div id="lb"><img alt=""></div>
 
@@ -303,7 +303,7 @@ const W=[['web','web-zenith','Zenith Builders','Website'],['web','web-mitra','Mi
 ['ad','ad1','Thenum Thinaiyum Restaurant','Social advertisement'],['ad','ad2','Live Concert, Pondicherry','Social advertisement'],['ad','ad3','Thenum Thinaiyum Restaurant','Social advertisement'],
 ['brand','brand1','Zenith Builders','Branding identity'],['brand','brand2','Ajantha Print','Branding identity'],['brand','brand3','ANBU','Branding identity'],
 ['social','social1','Thyrocare Pondicherry','Social media advertising'],['social','social2','Lal Kulfi','Social media advertising'],['social','social3','Menu Card Designing','Social media advertising']];
-$('#grid').innerHTML=W.map(w=>`<div class="item" data-c="${w[0]}"><img src="images/${w[1]}.jpg" alt="${w[2]}" loading="lazy"><div class="cap"><b>${w[2]}</b><span>${w[3]}</span></div></div>`).join('');
+$('#grid').innerHTML=W.map(w=>`<div class="item" data-c="${w[0]}"><img src="${w[1]}.jpg" alt="${w[2]}" loading="lazy"><div class="cap"><b>${w[2]}</b><span>${w[3]}</span></div></div>`).join('');
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
  $$('.item').forEach(i=>{const show=b.dataset.f==='all'||i.dataset.c===b.dataset.f;i.classList.toggle('hide',!show);if(show){i.style.opacity=0;i.style.transform='scale(.92)';requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.opacity=1;i.style.transform='none'}))}})};
 $('#grid').onclick=e=>{const i=e.target.closest('.item');if(!i)return;$('#lb img').src=i.querySelector('img').src;$('#lb').classList.add('open')};
