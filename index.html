@@ -273,10 +273,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </ul>
  </div>
  <form id="form" class="rv r2">
-  <input type="text" placeholder="Your name" aria-label="Your name" required>
-  <input type="email" placeholder="Email address" aria-label="Email address" required>
-  <input type="tel" placeholder="Phone number" aria-label="Phone number">
-  <textarea placeholder="How can we help?" aria-label="Message" required></textarea>
+  <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
+  <input type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+  <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number">
+  <textarea name="message" placeholder="How can we help?" aria-label="Message" required></textarea>
   <button class="btn" type="submit">Send message</button><p id="msg" role="status"></p>
  </form>
 </div></section>
@@ -333,7 +333,13 @@ $$('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBounding
 addEventListener('mousemove',e=>{const s=$('.stack');if(!s)return;const x=(e.clientX/innerWidth-.5)*16,y=(e.clientY/innerHeight-.5)*16;s.style.transform=`translate(${x}px,${y}px)`});
 
 $('#yr').textContent=new Date().getFullYear();
-$('#form').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Thank you! We will contact you soon.';e.target.reset()};
+$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#msg'),b=f.querySelector('button');
+ const d=Object.fromEntries(new FormData(f));d.access_key='5f4ad996-a90a-45ea-bcbe-bd72c0b1c2d5';d.subject='New website enquiry - Gentlemen Studio';d.from_name='Gentlemen Studio Website';
+ b.disabled=true;b.textContent='Sending...';m.textContent='';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json();if(j.success){m.textContent='Thank you! Your message has been sent. We will contact you soon.';f.reset()}else{m.textContent='Sorry, something went wrong. Please call 9500087917.'}}
+ catch(err){m.textContent='Sorry, something went wrong. Please call 9500087917.'}
+ b.disabled=false;b.textContent='Send message'};
 </script>
 </body>
 </html>
